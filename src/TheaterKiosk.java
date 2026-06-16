@@ -1,13 +1,35 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+import java.util.Scanner;
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+public class TheaterKiosk {
+    public static void main(String[] args) {
+
+        // Declare variables for age and trash
+        Scanner in = new Scanner(System.in);
+        int age = 0;
+        String trash = "";
+
+        // Prompt user to enter their age
+        System.out.print("Enter your age: ");
+
+        // Check if input is a valid integer
+        if (in.hasNextInt()) {
+
+            // Read in the age and clear the buffer
+            age = in.nextInt();
+            in.nextLine();
+
+            // If age is 21 or older, display wrist band message
+            if (age >= 21) {
+                System.out.println("You get a paper wrist band!");
+            }
+
+        } else {
+
+            // Read bad input as a String and display error message
+            trash = in.nextLine();
+            System.out.println("\"" + trash + "\" is not a valid age.");
+            System.out.println("Retry and enter a valid amount!");
+        }
+
+    }
 }
